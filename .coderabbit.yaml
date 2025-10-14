@@ -1,0 +1,34 @@
+language: "pt-BR"
+paths_to_ignore:
+  - "build/"
+  - "dist/"
+  - "venv/"
+  - "node_modules/"
+review_style: "professional"
+disable_review_categories: []
+project_rules:
+  - id: naming_dto_rule
+    description: "Todas classes de domínio devem usar PascalCase e terminar com Dto se forem objetos de transferência."
+    path: "src/**"
+    severity: "warning"
+  - id: security_hashing_rule
+    description: "Evitar uso de MD5/sha1;"
+    path: "src/security/**"
+    severity: "error"
+  - id: docs_public_methods
+    description: "Métodos públicos devem ter docstrings."
+    path: "src/**"
+    severity: "info"
+  - id: tests_requirement
+    description: "Cada método público novo deve ter ao menos um teste de happy path e 1 test de borda."
+    path: "src/**"
+    severity: "warning"
+  - id: ignore_generated
+    description: "Ignora arquivos gerados automaticamente."
+    path: "src/**/generated/*"
+    severity: "none"
+advanced:
+  ast_rules_enabled: true
+  external_tools:
+    - semgrep: true
+    - gitleaks: true
